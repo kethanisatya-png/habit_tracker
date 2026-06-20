@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+body{
+  font-family: Arial;
+  margin-top:50px;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  text-align:center;
+  transition:0.3s;
+}
+
+.container{
+  background:white;
+  padding:20px;
+  width:320px;
+  margin:auto;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+button{
+  padding:10px;
+  margin:5px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#4a00e0;
+  color:white;
+}
+
+/* 🌙 DARK MODE */
+.dark{
+  background:#121212 !important;
+  color:white;
+}
+
+.dark .container{
+  background:#1e1e1e;
+  color:white;
+}
+
+.dark input{
+  background:#333;
+  color:white;
+  border:1px solid #555;
+}
+</style>
+    <style>
+body{
+  font-family: Arial;
+  margin-top:50px;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  text-align:center;
+}
+
+.container{
+  background:white;
+  padding:20px;
+  width:320px;
+  margin:auto;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+  color:#4a00e0;
+}
+
+input{
+  width:70%;
+  padding:10px;
+  border:2px solid #4a00e0;
+  border-radius:8px;
+  outline:none;
+}
+
+button{
+  padding:10px;
+  margin:5px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#4a00e0;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#6a11cb;
+}
+
+.habit{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: #f1f1f1;
+  margin:8px;
+  padding:10px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.habit:hover{
+  transform:scale(1.03);
+}
+
+.done{
+  text-decoration:line-through;
+  color:green;
+  font-weight:bold;
+}
+</style>
+    <style>
+body{
+  font-family: Arial;
+  margin-top:50px;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  text-align:center;
+}
+
+.container{
+  background:white;
+  padding:20px;
+  width:320px;
+  margin:auto;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+  color:#4a00e0;
+}
+
+input{
+  width:70%;
+  padding:10px;
+  border:2px solid #4a00e0;
+  border-radius:8px;
+  outline:none;
+}
+
+button{
+  padding:10px;
+  margin:5px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#4a00e0;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#6a11cb;
+}
+
+.habit{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: #f1f1f1;
+  margin:8px;
+  padding:10px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.habit:hover{
+  transform:scale(1.03);
+}
+
+.done{
+  text-decoration:line-through;
+  color:green;
+  font-weight:bold;
+}
+</style>
+<meta charset="UTF-8">
+<title>Habit Tracker</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f4f4f4;
+  text-align:center;
+  margin-top:50px;
+}
+
+.container{
+  background:white;
+  padding:20px;
+  width:300px;
+  margin:auto;
+  border-radius:10px;
+  box-shadow:0 0 10px gray;
+}
+
+input{
+  width:70%;
+  padding:8px;
+}
+
+button{
+  padding:8px;
+  margin:5px;
+  cursor:pointer;
+}
+
+.habit{
+  display:flex;
+  justify-content:space-between;
+  background:#eee;
+  margin:5px;
+  padding:8px;
+  border-radius:5px;
+}
+
+.done{
+  text-decoration:line-through;
+  color:green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Habit Tracker</h2>
+
+  <input type="text" id="habitInput" placeholder="Enter habit">
+  <button onclick="addHabit()">Add</button>
+
+  <div id="list"></div>
+</div>
+
+<script>
+let habits = JSON.parse(localStorage.getItem("habits")) || [];
+
+function saveData(){
+  localStorage.setItem("habits", JSON.stringify(habits));
+  render();
+}
+
+function addHabit(){
+  let input = document.getElementById("habitInput");
+  if(input.value.trim() === "") return;
+
+  habits.push({text: input.value, done:false});
+  input.value = "";
+  saveData();
+}
+
+function toggleDone(index){
+  habits[index].done = !habits[index].done;
+  saveData();
+}
+
+function deleteHabit(index){
+  habits.splice(index,1);
+  saveData();
+}
+
+function render(){
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  habits.forEach((h, i)=>{
+    list.innerHTML += `
+      <div class="habit">
+        <span class="${h.done ? 'done' : ''}" onclick="toggleDone(${i})">
+          ${h.text}
+        </span>
+        <button onclick="deleteHabit(${i})">X</button>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
